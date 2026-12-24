@@ -90,6 +90,9 @@ enum Demo {
             guess(0, at: now); guess(1, at: now); guess(2, at: now)
             g.players["c"]?.guesses = [:]
             model.preview(g)
+        case "ready":
+            g.mode = .deadline; g.deadline = now + 7300; g.expected = 3
+            model.open(g)
         case "join":
             g.mode = .deadline; g.deadline = now + 7300; g.expected = 3
             g.players["me"] = nil

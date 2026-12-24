@@ -26,7 +26,7 @@ struct MessageCard {
     var subcaption: String {
         switch kind {
         case .invite where game.mode == .live: return "\(game.rounds) rounds. Tap to join."
-        case .invite: return "\(game.rounds) rounds. Play by \(deadlineText)."
+        case .invite: return "\(game.rounds) rounds, \(Format.duration(game.roundSeconds)) each. Play by \(deadlineText)."
         case .joined: return "\(game.players.count) in the lobby. Tap to join."
         case .started, .guess: return "Tap to jump in."
         case .finished: return "Your turn. Play by \(deadlineText)."

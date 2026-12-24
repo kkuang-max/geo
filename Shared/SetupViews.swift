@@ -120,14 +120,13 @@ struct SetupView: View {
                     Text(mode == .live ? "Live Together" : "Play by Deadline").font(.title.weight(.heavy)).foregroundColor(.paper)
                     Text(mode == .live
                          ? "Everyone keeps Messages open and plays each round at the same time. Once someone guesses, everyone else has 10 seconds."
-                         : "Friends play on their own time. Scores stay hidden until everyone has played or time runs out.")
+                         : "Friends play when they like, and each round is timed. Scores stay hidden until everyone has played or the deadline passes.")
                         .font(.subheadline).foregroundColor(.dim)
                 }
                 NameField(model: model)
                 Chips(title: "Rounds", options: [(3, "3"), (5, "5"), (8, "8")], selection: $rounds)
-                if mode == .live {
-                    Chips(title: "Time per round", options: [(30, "30 sec"), (60, "1 min"), (120, "2 min"), (180, "3 min")], selection: $seconds)
-                } else {
+                Chips(title: "Time per round", options: [(30, "30 sec"), (60, "1 min"), (120, "2 min"), (180, "3 min")], selection: $seconds)
+                if mode == .deadline {
                     Chips(title: "Deadline", options: [(1, "1 hour"), (6, "6 hours"), (24, "1 day"), (72, "3 days")], selection: $hours)
                 }
                 CreateButton(finder: model.finder, title: "Send invite", rounds: rounds, retry: { model.findSpots(rounds) }) {
@@ -285,7 +284,29 @@ struct CountdownView: View {
     }
 }
 
-// MARK: Waiting for a deadline
+// MARK: Deadline play
+
+/// Holds a timed round until the player is ready, so opening a bubble never costs them time.
+struct ReadyView: View {
+    @ObservedObject var model: GameModel
+    let round: Int
+
+    var body: some View {
+        if let g = model.game {
+            VStack(spacing: 14) {
+                Spacer()
+                Text("Round \(round + 1) of \(g.rounds)").font(.largeTitle.weight(.black)).foregroundColor(.paper)
+                Text("You get \(Format.duration(g.roundSeconds)) once the street appears. The clock keeps going if you leave.")
+                    .font(.headline).foregroundColor(.lilac).multilineTextAlignment(.center)
+                Spacer()
+                Button("Start round") { model.startRound() }.buttonStyle(GoButton())
+                Button("Later") { model.goHome() }.buttonStyle(QuietButton())
+            }
+            .padding(20)
+            .onAppear { model.prefetch(round) }
+        }
+    }
+}
 
 struct WaitingView: View {
     @ObservedObject var model: GameModel

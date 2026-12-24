@@ -18,6 +18,10 @@ struct Guess: Equatable {
     var coordinate: Coordinate
     /// When it was submitted, in seconds since 1970.
     var at: Double
+    /// Deadline only: time ran out with no pin. Counts as played and scores nothing.
+    var missed = false
+
+    static func miss(at time: Double) -> Guess { Guess(coordinate: Coordinate(lat: 0, lng: 0), at: time, missed: true) }
 }
 
 /// Where a round starts, and the region it belongs to.
@@ -71,7 +75,7 @@ struct Game: Equatable, Identifiable {
     var mode: Mode
     /// One per round.
     var spots: [Spot]
-    /// Live only: seconds per round.
+    /// Seconds per round. Shared in live play; in deadline play each player has their own clock. Unused solo.
     var roundSeconds: Int = 60
     /// Live only: when round one begins. Nil while in the lobby.
     var startAt: Double?
@@ -175,7 +179,7 @@ struct Game: Equatable, Identifiable {
     }
 
     func result(for playerID: String, round: Int) -> RoundResult? {
-        guard spots.indices.contains(round), let guess = players[playerID]?.guesses[round] else { return nil }
+        guard spots.indices.contains(round), let guess = players[playerID]?.guesses[round], !guess.missed else { return nil }
         // The full round, not the rush: a guess made before hearing of the first one still counts.
         if mode == .live, let w = roundWindow(round), guess.at > w.start + Double(roundSeconds) + Game.grace { return nil }
         if mode == .deadline, let deadline = deadline, guess.at > deadline + Game.grace { return nil }

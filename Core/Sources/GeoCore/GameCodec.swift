@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Layout: `2~id~mode~spots~seconds~start~deadline~expected~host~player~player…`
 /// Spot: `region.lat.lng`, separated by `*`.
-/// Player: `id*name*joined*guess*guess…`, guess: `lat.lng.time` or empty. Numbers are base 36.
+/// Player: `id*name*joined*guess*guess…`, guess: `lat.lng.time`, `n.time` if missed, or empty. Numbers are base 36.
 enum GameCodec {
     static let version = "2"
     static let maxLength = 5000
@@ -34,6 +34,7 @@ enum GameCodec {
         let players = g.players.values.sorted { $0.id < $1.id }.map { p -> String in
             let guesses = g.spots.indices.map { i -> String in
                 guard let x = p.guesses[i] else { return "" }
+                if x.missed { return "n." + time(x.at) }
                 return [degrees(x.coordinate.lat), degrees(x.coordinate.lng), time(x.at)].joined(separator: ".")
             }
             return ([p.id, cleanName(p.name).replacingOccurrences(of: " ", with: "_"), time(p.joinedAt)] + guesses)
@@ -62,6 +63,7 @@ enum GameCodec {
             var p = Player(id: v[0], name: cleanName(v[1].replacingOccurrences(of: "_", with: " ")), joinedAt: joined)
             for (i, raw) in v.dropFirst(3).enumerated() where i < spots.count {
                 let n = raw.components(separatedBy: ".")
+                if n.count == 2, n[0] == "n", let at = readTime(n[1]) { p.guesses[i] = .miss(at: at); continue }
                 guard n.count == 3, let lat = readDegrees(n[0]), let lng = readDegrees(n[1]), let at = readTime(n[2]),
                       abs(lat) <= 90, abs(lng) <= 180 else { continue }
                 p.guesses[i] = Guess(coordinate: Coordinate(lat: lat, lng: lng), at: at)

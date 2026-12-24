@@ -147,6 +147,18 @@ final class GameTests: XCTestCase {
         XCTAssertEqual(s[2].perRound, [nil, nil])
     }
 
+    func testMissedRoundCountsAsPlayed() throws {
+        var g = Game(id: "g1", mode: .deadline, spots: spots, deadline: t0 + 3600, expected: 1, hostID: "a")
+        g.join(id: "a", name: "a", at: t0)
+        g.submit(.miss(at: t0 + 60), round: 0, playerID: "a")
+        XCTAssertEqual(g.nextRound(for: "a"), 1)
+        g.submit(Guess(coordinate: tokyo, at: t0 + 90), round: 1, playerID: "a")
+        XCTAssertTrue(g.resultsOpen(at: t0 + 100))
+        XCTAssertNil(g.result(for: "a", round: 0))
+        XCTAssertEqual(g.standings(through: 1).first?.total, 5000)
+        XCTAssertEqual(GameCodec.decode(GameCodec.encode(g)), g)
+    }
+
     func testRegionTable() {
         XCTAssertGreaterThan(Region.all.count, 140)
         XCTAssertEqual(Region.all.map(\.id), Array(Region.all.indices))

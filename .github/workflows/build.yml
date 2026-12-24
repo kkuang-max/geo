@@ -32,7 +32,7 @@ jobs:
           xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/Geodrop.app
           mkdir shots
           sleep 45
-          for s in none join lobby play reveal waiting final; do
+          for s in none ready join lobby play reveal waiting final; do
             # The simulator's home screen can crash on a slow runner, so give it a few chances.
             for try in 1 2 3 4; do
               xcrun simctl launch --terminate-running-process "$id" com.kkuangmax.geodrop -demo $s && break

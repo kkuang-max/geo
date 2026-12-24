@@ -19,6 +19,7 @@ struct RootView: View {
                            button: "Close match", action: model.goHome)
             case .lobby: LobbyView(model: model)
             case .countdown(let until): CountdownView(until: until)
+            case .ready(let round): ReadyView(model: model, round: round)
             case .playing(let round, let until): PlayView(model: model, round: round, until: until).id(round)
             case .reveal(let round, let until): RevealView(model: model, round: round, until: until).id(round)
             case .waiting: WaitingView(model: model)

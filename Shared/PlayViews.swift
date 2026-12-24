@@ -59,7 +59,11 @@ struct PlayView: View {
         guard let spot = model.game?.spots[round] else { return }
         failed = false
         for attempt in 0..<4 {
-            if let found = try? await StreetScenes.scene(at: spot.coordinate) { scene = found; return }
+            if let found = try? await StreetScenes.scene(at: spot.coordinate) {
+                scene = found
+                model.streetReady(round)
+                return
+            }
             try? await Task.sleep(nanoseconds: UInt64(attempt + 1) * 600_000_000)
             if Task.isCancelled { return }
         }
@@ -85,7 +89,10 @@ struct RoundHeader: View {
                 stat("Round", "\(round + 1)/\(g.rounds)")
                 stat("Score", Format.number(model.total(before: round)))
                 Spacer()
-                icon("arrow.uturn.backward", "Back to where you started") { ui.backToStart?() }
+                HStack(spacing: 10) {
+                    icon("arrow.uturn.backward", "Back to where you started") { ui.backToStart?() }
+                    if g.mode != .live { icon("xmark", "Leave match") { model.goHome() } }
+                }
                 if let until = ends {
                     Ticking { now in
                         let left = until - now
@@ -95,8 +102,6 @@ struct RoundHeader: View {
                             .background(left <= 10 ? Color(hex: 0xC23B4E) : Color.violet, in: Capsule())
                             .accessibilityLabel("\(Int(max(0, left))) seconds left")
                     }
-                } else {
-                    icon("xmark", "Leave match") { model.goHome() }
                 }
             }
         }
@@ -228,7 +233,7 @@ struct RevealView: View {
                             Spacer()
                             Text("\(Format.distance(r.distance)) away").font(.headline).foregroundColor(.paper)
                         } else {
-                            Text("No guess this round").font(.title3.weight(.heavy)).foregroundColor(.dim)
+                            Text(g.players[model.playerID]?.guesses[round]?.missed == true ? "Time ran out" : "No guess this round").font(.title3.weight(.heavy)).foregroundColor(.dim)
                         }
                     }
                     ScoreBar(points: shown ? mine?.points ?? 0 : 0)

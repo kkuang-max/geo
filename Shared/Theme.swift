@@ -100,6 +100,11 @@ struct Avatar: View {
 }
 
 enum Format {
+    static func duration(_ seconds: Int) -> String {
+        if seconds < 60 { return "\(seconds) seconds" }
+        return seconds == 60 ? "1 minute" : "\(seconds / 60) minutes"
+    }
+
     static func distance(_ km: Double) -> String {
         let useMiles = Locale.current.measurementSystem == .us
         let value = useMiles ? km * 0.621371 : km

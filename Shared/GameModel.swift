@@ -12,6 +12,8 @@ enum Stage: Equatable {
     case needsUpdate
     case lobby
     case countdown(until: Double)
+    /// Deadline only: about to start a timed round.
+    case ready(round: Int)
     case playing(round: Int, until: Double?)
     case reveal(round: Int, until: Double?)
     case waiting
@@ -42,6 +44,8 @@ final class GameModel: ObservableObject {
     private let defaults: UserDefaults
     private var reviewing: Int?
     private var pinRound: Int?
+    /// Deadline only: opening a match waits for a tap before the next round's clock starts.
+    private var waitingToStart = false
     private var timer: Timer?
 
     init(playerID: String = "me", defaults: UserDefaults = .standard) {
@@ -151,8 +155,45 @@ final class GameModel: ObservableObject {
     func next() {
         guard let g = game else { return }
         reviewing = nil
+        waitingToStart = false
         tick()
         if g.mode == .deadline, g.hasFinished(playerID), needsSync { send(.finished) }
+    }
+
+    // MARK: Deadline clock
+
+    func startRound() {
+        waitingToStart = false
+        tick()
+    }
+
+    /// Street view is on screen, so this player's clock starts. It's saved and keeps running if they leave.
+    func streetReady(_ round: Int) {
+        guard let g = game, g.mode == .deadline, me?.guesses[round] == nil, clockEnd(g, round) == nil else { return }
+        var clocks = defaults.dictionary(forKey: clockKey) as? [String: Double] ?? [:]
+        clocks = clocks.filter { $0.value > Self.now - 14 * 86400 }
+        clocks["\(g.id).\(round)"] = Self.now
+        defaults.set(clocks, forKey: clockKey)
+        tick()
+    }
+
+    private var clockKey: String { "clocks.\(playerID)" }
+
+    private func clockEnd(_ g: Game, _ round: Int) -> Double? {
+        let clocks = defaults.dictionary(forKey: clockKey) as? [String: Double]
+        return clocks?["\(g.id).\(round)"].map { $0 + Double(g.roundSeconds) }
+    }
+
+    /// Records a round whose clock ran out with no pin, including while the player was away.
+    private func missIfOutOfTime(at now: Double) {
+        guard var g = game, g.mode == .deadline, reviewing == nil, !g.resultsOpen(at: now),
+              let round = g.nextRound(for: playerID), g.players[playerID] != nil,
+              let end = clockEnd(g, round), now >= end else { return }
+        g.submit(.miss(at: GameCodec.rounded(now)), round: round, playerID: playerID)
+        reviewing = round
+        needsSync = true
+        game = g
+        save(g)
     }
 
     func send(_ kind: MessageKind) {
@@ -195,6 +236,7 @@ final class GameModel: ObservableObject {
 
     private func show(_ g: Game) {
         reviewing = nil
+        waitingToStart = g.mode == .deadline
         pin = nil
         pinRound = nil
         update(g)
@@ -211,10 +253,11 @@ final class GameModel: ObservableObject {
         let now = Date().timeIntervalSince1970
         // Lock in an unsubmitted pin as a live round runs out, or if a friend's guess arrives late and has already ended it.
         if case .playing(let round, let until?) = stage, now >= until - 0.3 || !isPlaying(round, at: now), pin != nil, pinRound == round,
-           me?.guesses[round] == nil {
+           let me = me, me.guesses[round] == nil {
             submit()
             return
         }
+        missIfOutOfTime(at: now)
         let s = currentStage(at: now)
         if case .playing(let round, _) = s, pinRound != round {
             pinRound = round
@@ -254,7 +297,11 @@ final class GameModel: ObservableObject {
         case .deadline, .solo:
             if let r = reviewing { return .reveal(round: r, until: nil) }
             if g.resultsOpen(at: now) { return .final }
-            if let r = g.nextRound(for: playerID) { return .playing(round: r, until: nil) }
+            if let r = g.nextRound(for: playerID) {
+                guard g.mode == .deadline else { return .playing(round: r, until: nil) }
+                let end = clockEnd(g, r)
+                return waitingToStart && end == nil ? .ready(round: r) : .playing(round: r, until: end)
+            }
             return .waiting
         }
     }
