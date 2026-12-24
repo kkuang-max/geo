@@ -20,6 +20,12 @@ struct Guess: Equatable {
     var at: Double
 }
 
+/// Where a round starts, and the region it belongs to.
+struct Spot: Equatable {
+    var region: Int
+    var coordinate: Coordinate
+}
+
 struct Player: Equatable, Identifiable {
     var id: String
     var name: String
@@ -61,8 +67,8 @@ struct Game: Equatable, Identifiable {
 
     var id: String
     var mode: Mode
-    /// Place ids, one per round.
-    var places: [Int]
+    /// One per round.
+    var spots: [Spot]
     /// Live only: seconds per round.
     var roundSeconds: Int = 60
     /// Live only: when round one begins. Nil while in the lobby.
@@ -74,7 +80,7 @@ struct Game: Equatable, Identifiable {
     var hostID: String
     var players: [String: Player] = [:]
 
-    var rounds: Int { places.count }
+    var rounds: Int { spots.count }
 
     // MARK: Changes
 
@@ -85,7 +91,7 @@ struct Game: Equatable, Identifiable {
 
     /// Records a guess. The first guess in a round is final.
     mutating func submit(_ guess: Guess, round: Int, playerID: String) {
-        guard places.indices.contains(round), players[playerID] != nil,
+        guard spots.indices.contains(round), players[playerID] != nil,
               players[playerID]?.guesses[round] == nil else { return }
         players[playerID]?.guesses[round] = guess
     }
@@ -108,11 +114,11 @@ struct Game: Equatable, Identifiable {
 
     func hasFinished(_ playerID: String) -> Bool {
         guard let p = players[playerID] else { return false }
-        return places.indices.allSatisfy { p.guesses[$0] != nil }
+        return spots.indices.allSatisfy { p.guesses[$0] != nil }
     }
 
     func nextRound(for playerID: String) -> Int? {
-        places.indices.first { players[playerID]?.guesses[$0] == nil }
+        spots.indices.first { players[playerID]?.guesses[$0] == nil }
     }
 
     /// Deadline play: nobody's score is shown until this is true.
@@ -131,7 +137,7 @@ struct Game: Equatable, Identifiable {
     /// Every phone works out the same timetable from the start time and the guesses, so rounds stay in step.
     /// A round ends early once everyone who joined before the start has guessed.
     func roundWindow(_ round: Int) -> (start: Double, end: Double)? {
-        guard var start = startAt, places.indices.contains(round) else { return nil }
+        guard var start = startAt, spots.indices.contains(round) else { return nil }
         let roster = players.values.filter { $0.joinedAt <= start }
         for i in 0...round {
             var end = start + Double(roundSeconds)
@@ -148,7 +154,7 @@ struct Game: Equatable, Identifiable {
     func livePhase(at now: Double) -> LivePhase {
         guard let startAt = startAt else { return .lobby }
         if now < startAt { return .countdown(until: startAt) }
-        for i in places.indices {
+        for i in spots.indices {
             guard let w = roundWindow(i) else { break }
             if now < w.end { return .playing(round: i, until: w.end) }
             if now < w.end + Game.revealSeconds { return .reveal(round: i, until: w.end + Game.revealSeconds) }
@@ -164,11 +170,11 @@ struct Game: Equatable, Identifiable {
         var points: Int
     }
 
-    func result(for playerID: String, round: Int, answer: Coordinate) -> RoundResult? {
-        guard let guess = players[playerID]?.guesses[round] else { return nil }
+    func result(for playerID: String, round: Int) -> RoundResult? {
+        guard spots.indices.contains(round), let guess = players[playerID]?.guesses[round] else { return nil }
         if mode == .live, let w = roundWindow(round), guess.at > w.start + Double(roundSeconds) + Game.grace { return nil }
         if mode == .deadline, let deadline = deadline, guess.at > deadline + Game.grace { return nil }
-        let d = guess.coordinate.distance(to: answer)
+        let d = guess.coordinate.distance(to: spots[round].coordinate)
         return RoundResult(guess: guess.coordinate, distance: d, points: Scoring.points(distanceKm: d))
     }
 
@@ -182,10 +188,10 @@ struct Game: Equatable, Identifiable {
     }
 
     /// Standings counting rounds up to and including `lastRound`.
-    func standings(answers: [Coordinate], through lastRound: Int) -> [Standing] {
+    func standings(through lastRound: Int) -> [Standing] {
         var rows = players.values.map { p -> Standing in
-            let per = places.indices.map { i -> Int? in
-                i <= lastRound && i < answers.count ? result(for: p.id, round: i, answer: answers[i])?.points : nil
+            let per = spots.indices.map { i -> Int? in
+                i <= lastRound ? result(for: p.id, round: i)?.points : nil
             }
             return Standing(id: p.id, name: p.name, total: per.compactMap { $0 }.reduce(0, +), rank: 0, perRound: per)
         }

@@ -6,8 +6,11 @@ final class GameTests: XCTestCase {
     let paris = Coordinate(lat: 48.857, lng: 2.352)
     let tokyo = Coordinate(lat: 35.677, lng: 139.65)
 
+    /// Round one is Paris, round two Tokyo.
+    var spots: [Spot] { [Spot(region: 0, coordinate: paris), Spot(region: 140, coordinate: tokyo)] }
+
     func live(_ ids: [String] = ["a", "b"]) -> Game {
-        var g = Game(id: "g1", mode: .live, places: [1, 2], roundSeconds: 60, hostID: "a")
+        var g = Game(id: "g1", mode: .live, spots: spots, roundSeconds: 60, hostID: "a")
         for i in ids { g.join(id: i, name: i, at: t0 - 10) }
         g.startAt = t0
         return g
@@ -32,7 +35,7 @@ final class GameTests: XCTestCase {
     }
 
     func testFullChatFitsInALink() throws {
-        var g = Game(id: "abcdefgh", mode: .deadline, places: [100, 101, 102, 103, 104], deadline: t0, expected: 32, hostID: "p0000000")
+        var g = Game(id: "abcdefgh", mode: .deadline, spots: Array(repeating: Spot(region: 999, coordinate: Coordinate(lat: -89.99999, lng: -179.99999)), count: 5), deadline: t0, expected: 32, hostID: "p0000000")
         for n in 0..<32 {
             let id = "p" + String(repeating: "0", count: 7 - String(n).count) + String(n)
             g.join(id: id, name: "Maximilian99", at: t0)
@@ -44,7 +47,7 @@ final class GameTests: XCTestCase {
     }
 
     func testRejectsJunk() {
-        for s in ["", "hello", "1~a~X~1~1o~~~1~a", "1~a~L~~1o~~~1~a", "1~a~L~1~0~~~1~a", "9~a~L~1~1o~~~1~a"] {
+        for s in ["", "hello", "2~a~X~1.1.1~1o~~~1~a", "2~a~L~~1o~~~1~a", "2~a~L~1.1.1~0~~~1~a", "2~a~L~1.zzzzzz.1~1o~~~1~a", "1~a~L~1.1.1~1o~~~1~a"] {
             XCTAssertNil(GameCodec.decode(s), s)
         }
     }
@@ -102,12 +105,12 @@ final class GameTests: XCTestCase {
         var g = live()
         g.submit(Guess(coordinate: paris, at: t0 + 61), round: 0, playerID: "a")
         g.submit(Guess(coordinate: paris, at: t0 + 70), round: 0, playerID: "b")
-        XCTAssertNotNil(g.result(for: "a", round: 0, answer: paris))
-        XCTAssertNil(g.result(for: "b", round: 0, answer: paris))
+        XCTAssertNotNil(g.result(for: "a", round: 0))
+        XCTAssertNil(g.result(for: "b", round: 0))
     }
 
     func testDeadlineResultsStayHidden() {
-        var g = Game(id: "d", mode: .deadline, places: [1], deadline: t0 + 100, expected: 2, hostID: "a")
+        var g = Game(id: "d", mode: .deadline, spots: [spots[0]], deadline: t0 + 100, expected: 2, hostID: "a")
         g.join(id: "a", name: "a", at: t0)
         g.submit(Guess(coordinate: paris, at: t0 + 1), round: 0, playerID: "a")
         XCTAssertFalse(g.resultsOpen(at: t0 + 2)) // b has not opened it yet
@@ -121,18 +124,26 @@ final class GameTests: XCTestCase {
     func testStandingsShareRanksOnTies() {
         var g = live(["a", "b", "c"])
         for p in ["a", "b"] { g.submit(Guess(coordinate: paris, at: t0 + 5), round: 0, playerID: p) }
-        let s = g.standings(answers: [paris, tokyo], through: 0)
+        let s = g.standings(through: 0)
         XCTAssertEqual(s.map(\.rank), [1, 1, 3])
         XCTAssertEqual(s.map(\.total), [5000, 5000, 0])
         XCTAssertEqual(s[2].perRound, [nil, nil])
     }
 
-    func testPickerAvoidsRecentAndRepeats() {
-        let all = (0..<20).map { Place(id: $0, file: "", lat: 0, lng: 0, name: "", country: "C\($0 % 6)", author: "", license: "", source: "") }
-        let p = PlacePicker.pick(5, from: all, avoiding: Array(0..<10))
-        XCTAssertEqual(Set(p).count, 5)
-        XCTAssertTrue(p.allSatisfy { $0 >= 10 })
-        XCTAssertEqual(Set(p.map { $0 % 6 }).count, 5)
-        XCTAssertEqual(PlacePicker.pick(5, from: all, avoiding: Array(0..<20)).count, 5)
+    func testRegionTable() {
+        XCTAssertGreaterThan(Region.all.count, 140)
+        XCTAssertEqual(Region.all.map(\.id), Array(Region.all.indices))
+        XCTAssertEqual(Region.all.last?.name, "Queenstown")
+        for r in Region.all {
+            for _ in 0..<20 { XCTAssertLessThanOrEqual(r.randomPoint().distance(to: r.center), r.radius * 1.01, r.name) }
+        }
+    }
+
+    func testRegionOrder() {
+        let all = (0..<20).map { Region(id: $0, name: "", country: "C\($0 % 6)", center: paris, radius: 1) }
+        let order = Region.order(avoiding: Array(0..<10), from: all).map(\.id)
+        XCTAssertEqual(Set(order), Set(0..<20))
+        XCTAssertTrue(order.prefix(10).allSatisfy { $0 >= 10 })
+        XCTAssertEqual(Set(order.prefix(6).map { $0 % 6 }).count, 6)
     }
 }

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "17BF1441CA8DE6DD5930F77B"
+               BlueprintIdentifier = "735CEE14DA28FB70F04747FD"
                BuildableName = "Geodrop.app"
                BlueprintName = "Geodrop"
                ReferencedContainer = "container:Geodrop.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "17BF1441CA8DE6DD5930F77B"
+            BlueprintIdentifier = "735CEE14DA28FB70F04747FD"
             BuildableName = "Geodrop.app"
             BlueprintName = "Geodrop"
             ReferencedContainer = "container:Geodrop.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "17BF1441CA8DE6DD5930F77B"
+            BlueprintIdentifier = "735CEE14DA28FB70F04747FD"
             BuildableName = "Geodrop.app"
             BlueprintName = "Geodrop"
             ReferencedContainer = "container:Geodrop.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "17BF1441CA8DE6DD5930F77B"
+            BlueprintIdentifier = "735CEE14DA28FB70F04747FD"
             BuildableName = "Geodrop.app"
             BlueprintName = "Geodrop"
             ReferencedContainer = "container:Geodrop.xcodeproj">

@@ -130,11 +130,36 @@ struct SetupView: View {
                 } else {
                     Chips(title: "Deadline", options: [(1, "1 hour"), (6, "6 hours"), (24, "1 day"), (72, "3 days")], selection: $hours)
                 }
-                Button("Send invite") { model.create(mode: mode, rounds: rounds, seconds: seconds, hours: hours) }
-                    .buttonStyle(GoButton())
-                    .disabled(model.cleanName.isEmpty)
+                CreateButton(finder: model.finder, title: "Send invite", rounds: rounds, retry: { model.findSpots(rounds) }) {
+                    model.create(mode: mode, rounds: rounds, seconds: seconds, hours: hours)
+                }
+                .disabled(model.cleanName.isEmpty)
             }
             .padding(20)
+        }
+        .task(id: rounds) { model.findSpots(rounds) }
+    }
+}
+
+/// Starts a match once enough places with street view have been found.
+struct CreateButton: View {
+    @ObservedObject var finder: SpotFinder
+    let title: String
+    let rounds: Int
+    let retry: () -> Void
+    let action: () -> Void
+
+    var body: some View {
+        VStack(spacing: 8) {
+            if finder.failed {
+                Text("Couldn't reach Apple's street view. Check your connection and try again.")
+                    .font(.subheadline).foregroundColor(.dim).multilineTextAlignment(.center)
+                Button("Try again", action: retry).buttonStyle(QuietButton())
+            } else {
+                let found = finder.spots.count
+                Button(found >= rounds ? title : "Finding places \(found)/\(rounds)", action: action)
+                    .buttonStyle(GoButton()).disabled(found < rounds)
+            }
         }
     }
 }
@@ -241,6 +266,7 @@ struct LobbyView: View {
                 }
             }
             .padding(20)
+            .onAppear { model.prefetch(0) }
         }
     }
 }

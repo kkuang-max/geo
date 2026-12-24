@@ -31,6 +31,9 @@ final class GameModel: ObservableObject {
     @Published var isCompact = false
     @Published var setupMode: Mode?
 
+    /// Finds places while the setup screen is open, so an invite can go out the moment it's tapped.
+    let finder = SpotFinder()
+
     /// Sends the match to the chat and reports whether it went. Nil when playing solo.
     var transport: ((Game, MessageKind, @escaping @MainActor (Bool) -> Void) -> Void)?
     var requestExpand: () -> Void = {}
@@ -66,14 +69,17 @@ final class GameModel: ObservableObject {
 
     // MARK: Starting
 
-    func create(mode: Mode, rounds: Int, seconds: Int, hours: Int) {
-        let now = Self.now
-        let recent = defaults.array(forKey: "recentPlaces") as? [Int] ?? []
-        let places = PlacePicker.pick(rounds, from: PlaceStore.all, avoiding: recent)
-        guard !places.isEmpty else { return }
-        defaults.set(Array((places + recent).prefix(PlaceStore.all.count / 2)), forKey: "recentPlaces")
+    private var recentRegions: [Int] { defaults.array(forKey: "recentRegions") as? [Int] ?? [] }
 
-        var g = Game(id: Self.newID(), mode: mode, places: places, roundSeconds: seconds, hostID: playerID)
+    func findSpots(_ rounds: Int) { finder.start(rounds, avoiding: recentRegions) }
+
+    func create(mode: Mode, rounds: Int, seconds: Int, hours: Int) {
+        guard finder.spots.count >= rounds else { return }
+        let now = Self.now
+        let spots = finder.take(rounds)
+        defaults.set(Array((spots.map(\.region) + recentRegions).prefix(Region.all.count / 2)), forKey: "recentRegions")
+
+        var g = Game(id: Self.newID(), mode: mode, spots: spots, roundSeconds: seconds, hostID: playerID)
         if mode == .deadline {
             g.deadline = now + Double(hours) * 3600
             g.expected = max(2, participantCount())
@@ -160,13 +166,18 @@ final class GameModel: ObservableObject {
 
     // MARK: Results
 
-    func answer(_ round: Int) -> Place? {
-        game.flatMap { g in g.places.indices.contains(round) ? PlaceStore.place(g.places[round]) : nil }
+    func region(_ round: Int) -> Region? {
+        game.flatMap { g in g.spots.indices.contains(round) ? Region.find(g.spots[round].region) : nil }
+    }
+
+    /// Gets a round's street view ready before it starts.
+    func prefetch(_ round: Int) {
+        guard let g = game, g.spots.indices.contains(round) else { return }
+        StreetScenes.prefetch(g.spots[round].coordinate)
     }
 
     func standings(through round: Int) -> [Game.Standing] {
-        guard let g = game else { return [] }
-        return g.standings(answers: g.places.compactMap { PlaceStore.place($0)?.coordinate }, through: round)
+        game?.standings(through: round) ?? []
     }
 
     func total(before round: Int) -> Int {
@@ -214,7 +225,7 @@ final class GameModel: ObservableObject {
 
     private func currentStage(at now: Double) -> Stage {
         guard let g = game else { return .home }
-        guard g.places.allSatisfy({ PlaceStore.place($0) != nil }) else { return .needsUpdate }
+        guard g.spots.allSatisfy({ Region.find($0.region) != nil }) else { return .needsUpdate }
         if g.players[playerID] == nil {
             guard g.resultsOpen(at: now) else { return .join }
             return g.players.values.contains { !$0.guesses.isEmpty } ? .final : .tooLate
@@ -246,7 +257,7 @@ final class GameModel: ObservableObject {
     }
 
     private func save(_ g: Game) {
-        let old = (defaults.stringArray(forKey: storeKey) ?? []).filter { !$0.hasPrefix("1~\(g.id)~") }
+        let old = (defaults.stringArray(forKey: storeKey) ?? []).filter { !$0.hasPrefix("\(GameCodec.version)~\(g.id)~") }
         defaults.set(Array(([GameCodec.encode(g)] + old).prefix(20)), forKey: storeKey)
     }
 

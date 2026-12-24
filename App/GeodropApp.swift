@@ -19,7 +19,6 @@ struct GeodropApp: App {
 
 struct AppHome: View {
     @ObservedObject var model: GameModel
-    @State private var showingCredits = false
 
     var body: some View {
         ZStack {
@@ -43,30 +42,13 @@ struct AppHome: View {
                             .font(.subheadline).foregroundColor(.dim)
                     }
                 }
-                Button("Play solo") { model.create(mode: .solo, rounds: 5, seconds: 60, hours: 1) }.buttonStyle(GoButton())
-                Button("Photo credits") { showingCredits = true }.buttonStyle(QuietButton())
+                CreateButton(finder: model.finder, title: "Play solo", rounds: 5, retry: { model.findSpots(5) }) {
+                    model.create(mode: .solo, rounds: 5, seconds: 60, hours: 1)
+                }
             }
             .padding(20)
         }
-        .sheet(isPresented: $showingCredits) { CreditsView() }
-    }
-}
-
-struct CreditsView: View {
-    @Environment(\.dismiss) private var dismiss
-    var body: some View {
-        NavigationStack {
-            List(PlaceStore.all.sorted { ($0.country, $0.name) < ($1.country, $1.name) }) { p in
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("\(p.name), \(p.country)").font(.subheadline.weight(.bold))
-                    Text("\(p.author), \(p.license). Resized.").font(.caption).foregroundColor(.secondary)
-                    if let url = URL(string: p.source) { Link("View original", destination: url).font(.caption) }
-                }
-            }
-            .navigationTitle("Photo credits")
-            .toolbar { Button("Done") { dismiss() } }
-        }
-        .tint(.go)
+        .task { model.findSpots(5) }
     }
 }
 
@@ -75,19 +57,22 @@ struct CreditsView: View {
 @MainActor
 enum Demo {
     static func apply(to model: GameModel) {
-        guard let screen = UserDefaults.standard.string(forKey: "demo"), PlaceStore.all.count >= 3 else { return }
+        guard let screen = UserDefaults.standard.string(forKey: "demo") else { return }
         let now = GameModel.now
-        let places = Array(PlaceStore.all.prefix(3))
-        var g = Game(id: "demo", mode: .live, places: places.map(\.id), roundSeconds: 60, hostID: "me")
+        let spots = [(0, 37.7936, -122.3965), (47, 53.3454, -6.2643), (118, 35.6595, 139.7005)].map {
+            Spot(region: $0.0, coordinate: Coordinate(lat: $0.1, lng: $0.2))
+        }
+        var g = Game(id: "demo", mode: .live, spots: spots, roundSeconds: 60, hostID: "me")
         for (i, p) in [("me", "Kat"), ("b", "Jo"), ("c", "Sam")].enumerated() { g.join(id: p.0, name: p.1, at: now - 500 + Double(i)) }
         func guess(_ round: Int, at: Double) {
             for (i, id) in ["me", "b", "c"].enumerated() {
-                let a = places[round].coordinate
+                let a = spots[round].coordinate
                 let c = Coordinate(lat: max(-80, a.lat - Double(i * 9 + 2)), lng: max(-179, a.lng - Double(i * 14 + 3)))
                 g.submit(Guess(coordinate: GameCodec.rounded(c), at: at), round: round, playerID: id)
             }
         }
         switch screen {
+        case "regions": Task { await checkRegions() }
         case "lobby": model.preview(g)
         case "play":
             g.startAt = now
@@ -111,6 +96,18 @@ enum Demo {
             model.preview(g)
         default: break
         }
+    }
+
+    /// Prints which regions Apple has no street view for.
+    private static func checkRegions() async {
+        for r in Region.all {
+            var hits = 0, errors = 0
+            for p in [GameCodec.roundedSpot(r.center)] + (0..<3).map({ _ in r.randomPoint() }) {
+                do { if try await StreetScenes.scene(at: p) != nil { hits += 1 } } catch { errors += 1 }
+            }
+            print("REGION \(r.id) \(hits)/4 errors \(errors) \(r.name), \(r.country)")
+        }
+        print("REGIONS DONE")
     }
 }
 #endif
