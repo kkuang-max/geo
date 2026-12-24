@@ -52,7 +52,7 @@ final class GameModel: ObservableObject {
 
     deinit { timer?.invalidate() }
 
-    static var now: Double { GameCodec.rounded(Date().timeIntervalSince1970) }
+    nonisolated static var now: Double { GameCodec.rounded(Date().timeIntervalSince1970) }
 
     var me: Player? { game?.players[playerID] }
     var cleanName: String { GameCodec.cleanName(name) }

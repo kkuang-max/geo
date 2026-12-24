@@ -6,7 +6,7 @@ jobs:
   build:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Test the game rules
         run: swift test --package-path Core
       - name: Build the app and Messages extension
