@@ -1,0 +1,544 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0852190CBEBF6CD15C8E47D1 /* Panoramas in Resources */ = {isa = PBXBuildFile; fileRef = BAC230DBA57480A2DD108A6E /* Panoramas */; };
+		14AC4528DBFB198A0D93244F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C5B186B876A8751F0232830C /* Assets.xcassets */; };
+		20C9FE2D99263F79E6DF4A03 /* GameCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8896EA6B78AAB8619E37B9F1 /* GameCodec.swift */; };
+		2213DF84EE31E4C324C3C482 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BE4D137C04490D9958660F9 /* RootView.swift */; };
+		302699733AE86048A38B019B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0E8E10BD565520A1002ADA /* Theme.swift */; };
+		3A3E157314E0A35356FB2292 /* MessageCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A35C1E7FC5B8B637275802A /* MessageCard.swift */; };
+		3F1A0E7DA3A07CC11585A5FB /* PlayViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7775917FF27428DB676C117 /* PlayViews.swift */; };
+		429C276F50EFFA848EA7DF95 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0E8E10BD565520A1002ADA /* Theme.swift */; };
+		4517DA785B41317C0D427A73 /* Maps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 480485807C670C8E34DDC5FE /* Maps.swift */; };
+		481BFB2A7CD150E3FCA8EA4A /* SetupViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCEA4B1CEF87E6D0F70EE951 /* SetupViews.swift */; };
+		4AF26B4B650F917DE4AFB27C /* SetupViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCEA4B1CEF87E6D0F70EE951 /* SetupViews.swift */; };
+		55B8D81F25CCE4A32ACE82A4 /* GameCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8896EA6B78AAB8619E37B9F1 /* GameCodec.swift */; };
+		5BF88AD686AE64EFCD8CA275 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06ADEF55EACA7C3917BA2F8 /* Game.swift */; };
+		83820FC65D4E6ED487274A62 /* PlaceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A145A46370E72F06EA554 /* PlaceStore.swift */; };
+		88EEA7603C1EE160C668C0E5 /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B93867CEB7DD342460C489C /* GameModel.swift */; };
+		894D80691BA5C4819833C4A3 /* GeodropMessages.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0F0D53EB238E7AD8B6466B61 /* GeodropMessages.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8C907C08D91F6E8E4DD9134A /* PanoramaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE22E4B6BE543B7820C9637D /* PanoramaView.swift */; };
+		96255E2671C4C2969356A600 /* Maps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 480485807C670C8E34DDC5FE /* Maps.swift */; };
+		9715749B46CABE237D7CD8AA /* PlaceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A145A46370E72F06EA554 /* PlaceStore.swift */; };
+		A19F4438877284C3045E28D2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DC55B3BEA2A7F54355E5EE87 /* Assets.xcassets */; };
+		AAAC26D4E83FAEC536C4EB59 /* Place.swift in Sources */ = {isa = PBXBuildFile; fileRef = F737B7D9579F9F54B8A5CC2D /* Place.swift */; };
+		B2A65CC0224A283844D394E0 /* GeodropApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C76435E282F94B58C237973 /* GeodropApp.swift */; };
+		BDD02120880B8F5DC85B8913 /* MessagesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4FD3C35A76AB9B1665C5E0 /* MessagesViewController.swift */; };
+		C58DA16DC6872B50FEAEE0B2 /* Place.swift in Sources */ = {isa = PBXBuildFile; fileRef = F737B7D9579F9F54B8A5CC2D /* Place.swift */; };
+		D68703335E08098CE7B9EE4E /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B93867CEB7DD342460C489C /* GameModel.swift */; };
+		D74C482457FA3832DA49F4E3 /* PlayViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7775917FF27428DB676C117 /* PlayViews.swift */; };
+		D88BF6F0435DAB69D31952B0 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BE4D137C04490D9958660F9 /* RootView.swift */; };
+		EDE0BF97A88B9C6A4F940744 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06ADEF55EACA7C3917BA2F8 /* Game.swift */; };
+		F8AFB1979A11263948FAF215 /* Places.json in Resources */ = {isa = PBXBuildFile; fileRef = A65F113C833E0AB177D7DB1F /* Places.json */; };
+		FB4E321C798B5803639801D1 /* PanoramaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE22E4B6BE543B7820C9637D /* PanoramaView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A3C0E98813BCA33C2985E085 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E2CF20AB751A7FCA994AC334 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3BE454C02F6413D63317E4C3;
+			remoteInfo = GeodropMessages;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F9A6BEAF426C3462DBF320A2 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				894D80691BA5C4819833C4A3 /* GeodropMessages.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0F0D53EB238E7AD8B6466B61 /* GeodropMessages.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GeodropMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A35C1E7FC5B8B637275802A /* MessageCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageCard.swift; sourceTree = "<group>"; };
+		1C175E7B62F09ABACD56AAAB /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		2C76435E282F94B58C237973 /* GeodropApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GeodropApp.swift; sourceTree = "<group>"; };
+		2FCF61173CCBB6AAD8185C9D /* Geodrop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Geodrop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3BE4D137C04490D9958660F9 /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		480485807C670C8E34DDC5FE /* Maps.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Maps.swift; sourceTree = "<group>"; };
+		5419A40ED39FCDA7CB228307 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7C0E8E10BD565520A1002ADA /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		8896EA6B78AAB8619E37B9F1 /* GameCodec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameCodec.swift; sourceTree = "<group>"; };
+		8A1A145A46370E72F06EA554 /* PlaceStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlaceStore.swift; sourceTree = "<group>"; };
+		9B93867CEB7DD342460C489C /* GameModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameModel.swift; sourceTree = "<group>"; };
+		A65F113C833E0AB177D7DB1F /* Places.json */ = {isa = PBXFileReference; includeInIndex = 1; path = Places.json; sourceTree = "<group>"; };
+		AB17F49747F9146D36CF662E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B06ADEF55EACA7C3917BA2F8 /* Game.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		BAC230DBA57480A2DD108A6E /* Panoramas */ = {isa = PBXFileReference; includeInIndex = 1; path = Panoramas; sourceTree = "<group>"; };
+		BCEA4B1CEF87E6D0F70EE951 /* SetupViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupViews.swift; sourceTree = "<group>"; };
+		C5B186B876A8751F0232830C /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CE22E4B6BE543B7820C9637D /* PanoramaView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PanoramaView.swift; sourceTree = "<group>"; };
+		DC55B3BEA2A7F54355E5EE87 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DE4FD3C35A76AB9B1665C5E0 /* MessagesViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
+		E7775917FF27428DB676C117 /* PlayViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayViews.swift; sourceTree = "<group>"; };
+		F737B7D9579F9F54B8A5CC2D /* Place.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Place.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		35C07038B871EDFD6CD5FAF1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B4C59C86C8916F56F2F4B9ED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04C887604983A46AF001787C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2FCF61173CCBB6AAD8185C9D /* Geodrop.app */,
+				0F0D53EB238E7AD8B6466B61 /* GeodropMessages.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		25009537BD66EDAE551BD180 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2C76435E282F94B58C237973 /* GeodropApp.swift */,
+				DC55B3BEA2A7F54355E5EE87 /* Assets.xcassets */,
+				AB17F49747F9146D36CF662E /* Info.plist */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		9170BA38839EE2298223C4F4 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				B06ADEF55EACA7C3917BA2F8 /* Game.swift */,
+				8896EA6B78AAB8619E37B9F1 /* GameCodec.swift */,
+				F737B7D9579F9F54B8A5CC2D /* Place.swift */,
+			);
+			name = Core;
+			path = Core/Sources/GeoCore;
+			sourceTree = "<group>";
+		};
+		AEA05300F6A7AD7593908E4F = {
+			isa = PBXGroup;
+			children = (
+				04C887604983A46AF001787C /* Products */,
+				9170BA38839EE2298223C4F4 /* Core */,
+				FDD6D2D85496CA7F98746B3B /* Shared */,
+				25009537BD66EDAE551BD180 /* App */,
+				B989CC151DD32D755BD8C550 /* Messages */,
+			);
+			sourceTree = "<group>";
+		};
+		B989CC151DD32D755BD8C550 /* Messages */ = {
+			isa = PBXGroup;
+			children = (
+				1A35C1E7FC5B8B637275802A /* MessageCard.swift */,
+				DE4FD3C35A76AB9B1665C5E0 /* MessagesViewController.swift */,
+				5419A40ED39FCDA7CB228307 /* Info.plist */,
+				C5B186B876A8751F0232830C /* Assets.xcassets */,
+				A65F113C833E0AB177D7DB1F /* Places.json */,
+				BAC230DBA57480A2DD108A6E /* Panoramas */,
+			);
+			name = Messages;
+			path = Messages;
+			sourceTree = "<group>";
+		};
+		FDD6D2D85496CA7F98746B3B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9B93867CEB7DD342460C489C /* GameModel.swift */,
+				480485807C670C8E34DDC5FE /* Maps.swift */,
+				CE22E4B6BE543B7820C9637D /* PanoramaView.swift */,
+				8A1A145A46370E72F06EA554 /* PlaceStore.swift */,
+				E7775917FF27428DB676C117 /* PlayViews.swift */,
+				3BE4D137C04490D9958660F9 /* RootView.swift */,
+				BCEA4B1CEF87E6D0F70EE951 /* SetupViews.swift */,
+				7C0E8E10BD565520A1002ADA /* Theme.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		17BF1441CA8DE6DD5930F77B /* Geodrop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5FF215BD89D3969A9331DC0 /* Build configuration list for PBXNativeTarget "Geodrop" */;
+			buildPhases = (
+				022CB49A19992AFF7ECB5633 /* Sources */,
+				35C07038B871EDFD6CD5FAF1 /* Frameworks */,
+				D78895869121E01D43D5C570 /* Resources */,
+				F9A6BEAF426C3462DBF320A2 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				668C1218AE2DDE84AA8EA908 /* PBXTargetDependency */,
+			);
+			name = Geodrop;
+			productName = Geodrop;
+			productReference = 2FCF61173CCBB6AAD8185C9D /* Geodrop.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3BE454C02F6413D63317E4C3 /* GeodropMessages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67A6141C0300F1309454D445 /* Build configuration list for PBXNativeTarget "GeodropMessages" */;
+			buildPhases = (
+				C9CE1460FF00E1B62EAB2534 /* Sources */,
+				B4C59C86C8916F56F2F4B9ED /* Frameworks */,
+				00701B9F367788CA2C314CB2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GeodropMessages;
+			productName = GeodropMessages;
+			productReference = 0F0D53EB238E7AD8B6466B61 /* GeodropMessages.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E2CF20AB751A7FCA994AC334 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 9363799AC098FEBB82F0F354 /* Build configuration list for PBXProject "Geodrop" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AEA05300F6A7AD7593908E4F;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 04C887604983A46AF001787C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				17BF1441CA8DE6DD5930F77B /* Geodrop */,
+				3BE454C02F6413D63317E4C3 /* GeodropMessages */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00701B9F367788CA2C314CB2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14AC4528DBFB198A0D93244F /* Assets.xcassets in Resources */,
+				F8AFB1979A11263948FAF215 /* Places.json in Resources */,
+				0852190CBEBF6CD15C8E47D1 /* Panoramas in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D78895869121E01D43D5C570 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A19F4438877284C3045E28D2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		022CB49A19992AFF7ECB5633 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BF88AD686AE64EFCD8CA275 /* Game.swift in Sources */,
+				55B8D81F25CCE4A32ACE82A4 /* GameCodec.swift in Sources */,
+				AAAC26D4E83FAEC536C4EB59 /* Place.swift in Sources */,
+				88EEA7603C1EE160C668C0E5 /* GameModel.swift in Sources */,
+				4517DA785B41317C0D427A73 /* Maps.swift in Sources */,
+				8C907C08D91F6E8E4DD9134A /* PanoramaView.swift in Sources */,
+				9715749B46CABE237D7CD8AA /* PlaceStore.swift in Sources */,
+				3F1A0E7DA3A07CC11585A5FB /* PlayViews.swift in Sources */,
+				2213DF84EE31E4C324C3C482 /* RootView.swift in Sources */,
+				481BFB2A7CD150E3FCA8EA4A /* SetupViews.swift in Sources */,
+				429C276F50EFFA848EA7DF95 /* Theme.swift in Sources */,
+				B2A65CC0224A283844D394E0 /* GeodropApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9CE1460FF00E1B62EAB2534 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDE0BF97A88B9C6A4F940744 /* Game.swift in Sources */,
+				20C9FE2D99263F79E6DF4A03 /* GameCodec.swift in Sources */,
+				C58DA16DC6872B50FEAEE0B2 /* Place.swift in Sources */,
+				D68703335E08098CE7B9EE4E /* GameModel.swift in Sources */,
+				96255E2671C4C2969356A600 /* Maps.swift in Sources */,
+				FB4E321C798B5803639801D1 /* PanoramaView.swift in Sources */,
+				83820FC65D4E6ED487274A62 /* PlaceStore.swift in Sources */,
+				D74C482457FA3832DA49F4E3 /* PlayViews.swift in Sources */,
+				D88BF6F0435DAB69D31952B0 /* RootView.swift in Sources */,
+				4AF26B4B650F917DE4AFB27C /* SetupViews.swift in Sources */,
+				302699733AE86048A38B019B /* Theme.swift in Sources */,
+				3A3E157314E0A35356FB2292 /* MessageCard.swift in Sources */,
+				BDD02120880B8F5DC85B8913 /* MessagesViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		668C1218AE2DDE84AA8EA908 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = GeodropMessages;
+			target = 3BE454C02F6413D63317E4C3 /* GeodropMessages */;
+			targetProxy = A3C0E98813BCA33C2985E085 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02749FC5E9DEB21FEE2A7E86 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		45BC0696F5F84EE0B1316DEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Messages/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kkuangmax.geodrop.messages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		64C68296B001FB3875FEEAC9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kkuangmax.geodrop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		6D358EF646BD813CA6F40D26 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		793BCD209CDFF4CC55DBCA63 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Messages/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kkuangmax.geodrop.messages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9DF8E88119A77F45159D0A62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kkuangmax.geodrop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		67A6141C0300F1309454D445 /* Build configuration list for PBXNativeTarget "GeodropMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				793BCD209CDFF4CC55DBCA63 /* Release */,
+				45BC0696F5F84EE0B1316DEB /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9363799AC098FEBB82F0F354 /* Build configuration list for PBXProject "Geodrop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6D358EF646BD813CA6F40D26 /* Debug */,
+				02749FC5E9DEB21FEE2A7E86 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C5FF215BD89D3969A9331DC0 /* Build configuration list for PBXNativeTarget "Geodrop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9DF8E88119A77F45159D0A62 /* Release */,
+				64C68296B001FB3875FEEAC9 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E2CF20AB751A7FCA994AC334 /* Project object */;
+}
