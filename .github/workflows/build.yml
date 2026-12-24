@@ -1,5 +1,10 @@
 name: Build
-on: push
+on:
+  push:
+    paths-ignore: ['LookAroundTest/**', '.github/workflows/street-test.yml', '**.md']
+concurrency:
+  group: build
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
