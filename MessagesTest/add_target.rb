@@ -10,6 +10,7 @@ test.build_configurations.each do |c|
   c.build_settings.merge!('TEST_TARGET_NAME' => 'Geodrop', 'GENERATE_INFOPLIST_FILE' => 'YES', 'SWIFT_VERSION' => '5.0',
                           'PRODUCT_BUNDLE_IDENTIFIER' => 'com.kkuangmax.geodrop.uitest', 'PRODUCT_NAME' => '$(TARGET_NAME)')
 end
+p.build_configurations.each { |c| c.build_settings['ENABLE_DEBUG_DYLIB'] = 'NO' } if ENV['NO_DEBUG_DYLIB']
 p.save
 s = Xcodeproj::XCScheme.new
 s.add_build_target(app)
