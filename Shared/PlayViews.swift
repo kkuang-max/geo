@@ -73,6 +73,12 @@ struct RoundHeader: View {
     let round: Int
     let until: Double?
 
+    /// Read live, because a friend's guess can bring the end forward mid-round.
+    private var ends: Double? {
+        if case .playing(round, let now) = model.stage { return now }
+        return until
+    }
+
     var body: some View {
         HStack(spacing: 18) {
             if let g = model.game {
@@ -80,7 +86,7 @@ struct RoundHeader: View {
                 stat("Score", Format.number(model.total(before: round)))
                 Spacer()
                 icon("arrow.uturn.backward", "Back to where you started") { ui.backToStart?() }
-                if let until = until {
+                if let until = ends {
                     Ticking { now in
                         let left = until - now
                         Text(Format.clock(left))
@@ -143,7 +149,17 @@ struct GuessPanel: View {
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            footer
+            VStack(spacing: 8) {
+                if let name = model.rusher(in: round) {
+                    Text("\(name) guessed! Drop your pin now.")
+                        .font(.subheadline.weight(.heavy)).foregroundColor(.white)
+                        .multilineTextAlignment(.center).minimumScaleFactor(0.8)
+                }
+                footer
+            }
+        }
+        .onChange(of: model.rusher(in: round) != nil) { rushing in
+            if rushing { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
         }
         .padding(12)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

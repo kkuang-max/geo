@@ -119,7 +119,7 @@ struct SetupView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(mode == .live ? "Live Together" : "Play by Deadline").font(.title.weight(.heavy)).foregroundColor(.paper)
                     Text(mode == .live
-                         ? "Everyone keeps Messages open and plays each round at the same time."
+                         ? "Everyone keeps Messages open and plays each round at the same time. Once someone guesses, everyone else has 10 seconds."
                          : "Friends play on their own time. Scores stay hidden until everyone has played or time runs out.")
                         .font(.subheadline).foregroundColor(.dim)
                 }

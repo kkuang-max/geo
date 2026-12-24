@@ -62,6 +62,8 @@ enum LivePhase: Equatable {
 /// what it receives with what it already knows, so the order messages arrive in does not matter.
 struct Game: Equatable, Identifiable {
     static let revealSeconds = 12.0
+    /// Live only: how long everyone else gets once someone has guessed.
+    static let rushSeconds = 10.0
     /// Allows for small clock differences between phones.
     static let grace = 2.0
 
@@ -135,13 +137,15 @@ struct Game: Equatable, Identifiable {
     // MARK: Live timing
 
     /// Every phone works out the same timetable from the start time and the guesses, so rounds stay in step.
-    /// A round ends early once everyone who joined before the start has guessed.
+    /// Among everyone who joined before the start, the first guess leaves the others `rushSeconds`, and the round
+    /// ends as soon as all have guessed.
     func roundWindow(_ round: Int) -> (start: Double, end: Double)? {
         guard var start = startAt, spots.indices.contains(round) else { return nil }
         let roster = players.values.filter { $0.joinedAt <= start }
         for i in 0...round {
             var end = start + Double(roundSeconds)
             let times = roster.compactMap { $0.guesses[i]?.at }
+            if let first = times.min() { end = min(end, max(start, first + Game.rushSeconds)) }
             if !roster.isEmpty, times.count == roster.count, let last = times.max() {
                 end = min(end, max(start, last + 1))
             }
@@ -172,6 +176,7 @@ struct Game: Equatable, Identifiable {
 
     func result(for playerID: String, round: Int) -> RoundResult? {
         guard spots.indices.contains(round), let guess = players[playerID]?.guesses[round] else { return nil }
+        // The full round, not the rush: a guess made before hearing of the first one still counts.
         if mode == .live, let w = roundWindow(round), guess.at > w.start + Double(roundSeconds) + Game.grace { return nil }
         if mode == .deadline, let deadline = deadline, guess.at > deadline + Game.grace { return nil }
         let d = guess.coordinate.distance(to: spots[round].coordinate)

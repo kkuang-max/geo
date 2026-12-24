@@ -85,12 +85,29 @@ final class GameTests: XCTestCase {
         XCTAssertEqual(g.livePhase(at: t0 + 73), .playing(round: 1, until: t0 + 132))
         XCTAssertEqual(g.livePhase(at: t0 + 145), .finished)
 
-        // Everyone in: the round ends a second after the last guess.
+        // First guess in: the others get ten seconds. Everyone in: the round ends a second after the last guess.
         g.submit(Guess(coordinate: paris, at: t0 + 10), round: 0, playerID: "a")
-        XCTAssertEqual(g.livePhase(at: t0 + 15), .playing(round: 0, until: t0 + 60))
-        g.submit(Guess(coordinate: paris, at: t0 + 20), round: 0, playerID: "b")
-        XCTAssertEqual(g.livePhase(at: t0 + 22), .reveal(round: 0, until: t0 + 33))
-        XCTAssertEqual(g.livePhase(at: t0 + 34), .playing(round: 1, until: t0 + 93))
+        XCTAssertEqual(g.livePhase(at: t0 + 15), .playing(round: 0, until: t0 + 20))
+        g.submit(Guess(coordinate: paris, at: t0 + 14), round: 0, playerID: "b")
+        XCTAssertEqual(g.livePhase(at: t0 + 16), .reveal(round: 0, until: t0 + 27))
+        XCTAssertEqual(g.livePhase(at: t0 + 28), .playing(round: 1, until: t0 + 87))
+    }
+
+    func testFirstGuessStartsTheRush() {
+        var g = live(["a", "b", "c"])
+        g.submit(Guess(coordinate: paris, at: t0 + 20), round: 0, playerID: "a")
+        XCTAssertEqual(g.livePhase(at: t0 + 29), .playing(round: 0, until: t0 + 30))
+        XCTAssertEqual(g.livePhase(at: t0 + 31), .reveal(round: 0, until: t0 + 42))
+
+        // A second guess doesn't extend it, and one made before the first arrived still scores.
+        g.submit(Guess(coordinate: paris, at: t0 + 35), round: 0, playerID: "b")
+        XCTAssertEqual(g.livePhase(at: t0 + 31), .reveal(round: 0, until: t0 + 42))
+        XCTAssertNotNil(g.result(for: "b", round: 0))
+
+        // The rush never adds time.
+        var late = live()
+        late.submit(Guess(coordinate: paris, at: t0 + 55), round: 0, playerID: "a")
+        XCTAssertEqual(late.livePhase(at: t0 + 56), .playing(round: 0, until: t0 + 60))
     }
 
     func testLatecomerDoesNotHoldUpTheRound() {

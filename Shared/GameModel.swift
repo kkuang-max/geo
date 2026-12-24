@@ -209,8 +209,8 @@ final class GameModel: ObservableObject {
 
     private func tick() {
         let now = Date().timeIntervalSince1970
-        // Lock in an unsubmitted pin as a live round runs out.
-        if case .playing(let round, let until?) = stage, now >= until - 0.3, pin != nil, pinRound == round,
+        // Lock in an unsubmitted pin as a live round runs out, or if a friend's guess arrives late and has already ended it.
+        if case .playing(let round, let until?) = stage, now >= until - 0.3 || !isPlaying(round, at: now), pin != nil, pinRound == round,
            me?.guesses[round] == nil {
             submit()
             return
@@ -221,6 +221,18 @@ final class GameModel: ObservableObject {
             pin = nil
         }
         if s != stage { stage = s }
+    }
+
+    private func isPlaying(_ round: Int, at now: Double) -> Bool {
+        if case .playing(round, _) = currentStage(at: now) { return true }
+        return false
+    }
+
+    /// Live only: who started the ten-second rush, while this player still has to guess.
+    func rusher(in round: Int) -> String? {
+        guard let g = game, g.mode == .live, me?.guesses[round] == nil else { return nil }
+        return g.players.values.filter { $0.guesses[round] != nil && $0.joinedAt <= g.startAt ?? 0 }
+            .min { ($0.guesses[round]?.at ?? 0, $0.id) < ($1.guesses[round]?.at ?? 0, $1.id) }?.name
     }
 
     private func currentStage(at now: Double) -> Stage {

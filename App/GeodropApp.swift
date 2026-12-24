@@ -102,10 +102,12 @@ enum Demo {
     private static func checkRegions() async {
         for r in Region.all {
             var hits = 0, errors = 0
-            for p in [GameCodec.roundedSpot(r.center)] + (0..<3).map({ _ in r.randomPoint() }) {
-                do { if try await StreetScenes.scene(at: p) != nil { hits += 1 } } catch { errors += 1 }
+            // Apple limits how often it can be asked, so go slowly.
+            for p in [GameCodec.roundedSpot(r.center), r.randomPoint()] {
+                do { if try await StreetScenes.scene(at: p) != nil { hits += 1 } } catch { errors += 1; print("REGION error \(error)") }
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
             }
-            print("REGION \(r.id) \(hits)/4 errors \(errors) \(r.name), \(r.country)")
+            print("REGION \(r.id) \(hits)/2 errors \(errors) \(r.name), \(r.country)")
         }
         print("REGIONS DONE")
     }

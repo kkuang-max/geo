@@ -2,7 +2,7 @@
 
 A location-guessing game you play with friends inside iMessage. Explore a real street with Apple Look Around, drop a pin on the map, and the closest guess scores the most.
 
-- **Live Together:** everyone plays each round at the same time, against the same clock.
+- **Live Together:** everyone plays each round at the same time, against the same clock. Once someone guesses, everyone else has 10 seconds.
 - **Play by Deadline:** friends play when they can. Scores stay hidden until everyone has played or time runs out.
 - **Solo:** open the Geodrop app itself to practise.
 

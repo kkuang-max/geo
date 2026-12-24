@@ -1,7 +1,7 @@
 name: Build
 on:
   push:
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', 'MessagesTest/**', '.github/workflows/messages.yml']
 concurrency:
   group: build
   cancel-in-progress: true
@@ -10,7 +10,7 @@ permissions:
 jobs:
   build:
     runs-on: macos-15-intel
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - name: Test the game rules
@@ -52,7 +52,7 @@ jobs:
         run: |
           id=$(xcrun simctl list devices booted -j | python3 -c "import json,sys; print([x['udid'] for v in json.load(sys.stdin)['devices'].values() for x in v][0])")
           xcrun simctl launch --terminate-running-process --console-pty "$id" com.kkuangmax.geodrop -demo regions > regions.log 2>&1 &
-          for i in $(seq 90); do sleep 10; grep -q 'REGIONS DONE' regions.log && break; done
+          for i in $(seq 150); do sleep 10; grep -q 'REGIONS DONE' regions.log && break; done
           grep REGION regions.log
       - uses: actions/upload-artifact@v4
         with:
